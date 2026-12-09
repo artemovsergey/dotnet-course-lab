@@ -1,0 +1,47 @@
+direction: right
+
+classes: {
+  client: {
+    style: {
+      fill: "#E6F7F4"
+      stroke: "#14B8A6"
+      font-color: "#0F2740"
+      border-radius: 10
+      font-size: 18
+    }
+  }
+  api: {
+    style: {
+      fill: "#DBEAFE"
+      stroke: "#3B82F6"
+      font-color: "#0F2740"
+      border-radius: 10
+      font-size: 18
+    }
+  }
+  data: {
+    style: {
+      fill: "#FEF3C7"
+      stroke: "#F59E0B"
+      font-color: "#0F2740"
+      border-radius: 10
+      font-size: 18
+    }
+  }
+}
+
+clients: "Клиенты" {
+  avalonia: "Avalonia\nдесктоп · Xvfb" { class: client }
+  react: "React + Vite\nбраузер · 127.0.0.1:5173" { class: client }
+  expo: "React Native + Expo\nweb-превью · 127.0.0.1:8081" { class: client }
+}
+
+api: "ExpenseTracker API\nASP.NET Core · 127.0.0.1:5199" { class: api }
+db: "SQLite\nexpenses.db" { class: data }
+swagger: "Swagger UI\n/api-docs" { class: client }
+
+clients.avalonia -> api: "HttpClient + JSON"
+clients.react -> api: "fetch + JSON"
+clients.expo -> api: "fetch + JSON"
+swagger -> api: "Try it out"
+api -> db: "EF Core"

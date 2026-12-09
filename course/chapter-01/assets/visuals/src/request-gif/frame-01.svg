@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#F8FAFC"/>
+<text x="80" y="100" font-family="DejaVu Sans, Arial" font-size="52" font-weight="700" fill="#0F2740">Путь HTTP-запроса</text>
+<text x="80" y="150" font-family="DejaVu Sans, Arial" font-size="26" fill="#64748B">Один запрос проходит шесть шагов, прежде чем вернуться JSON</text>
+<rect x="80" y="300" width="220" height="140" rx="18" fill="#14B8A6" stroke="#0F766E" stroke-width="4"/>
+<text x="190.0" y="362" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="30" font-weight="700" fill="#FFFFFF">Клиент</text>
+<text x="190.0" y="402" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="19" fill="#E6FFFA">GET /api/expenses</text>
+<path d="M 306 370.0 L 324 370.0" stroke="#94A3B8" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="72" y="292" width="236" height="156" rx="24" fill="none" stroke="#F59E0B" stroke-width="6"/>
+<rect x="330" y="300" width="220" height="140" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="4"/>
+<text x="440.0" y="362" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="30" font-weight="700" fill="#0F2740">Маршрут</text>
+<text x="440.0" y="402" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="19" fill="#64748B">выбирает endpoint</text>
+<path d="M 556 370.0 L 574 370.0" stroke="#94A3B8" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="580" y="300" width="220" height="140" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="4"/>
+<text x="690.0" y="362" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="30" font-weight="700" fill="#0F2740">Endpoint</text>
+<text x="690.0" y="402" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="19" fill="#64748B">читает данные</text>
+<path d="M 806 370.0 L 824 370.0" stroke="#94A3B8" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="830" y="300" width="220" height="140" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="4"/>
+<text x="940.0" y="362" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="30" font-weight="700" fill="#0F2740">EF Core</text>
+<text x="940.0" y="402" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="19" fill="#64748B">строит SQL</text>
+<path d="M 1056 370.0 L 1074 370.0" stroke="#94A3B8" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="1080" y="300" width="220" height="140" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="4"/>
+<text x="1190.0" y="362" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="30" font-weight="700" fill="#0F2740">SQLite</text>
+<text x="1190.0" y="402" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="19" fill="#64748B">возвращает строки</text>
+<path d="M 1306 370.0 L 1324 370.0" stroke="#94A3B8" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="1330" y="300" width="220" height="140" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="4"/>
+<text x="1440.0" y="362" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="30" font-weight="700" fill="#0F2740">JSON</text>
+<text x="1440.0" y="402" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="19" fill="#64748B">уходит клиенту</text>
+<text x="80" y="620" font-family="DejaVu Sans, Arial" font-size="34" font-weight="700" fill="#0F2740">Шаг 1. Клиент</text>
+<text x="80" y="672" font-family="DejaVu Sans, Arial" font-size="28" fill="#475569">GET /api/expenses</text>
+<rect x="80" y="740" width="260" height="16" rx="8" fill="#F59E0B"/>
+<rect x="80" y="740" width="1560" height="16" rx="8" fill="none" stroke="#E2E8F0" stroke-width="2"/>
+<text x="80" y="820" font-family="DejaVu Sans, Arial" font-size="22" fill="#94A3B8">МДК 01.04 · анимация к лекции 1</text>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#94A3B8"/></marker></defs>
+</svg>

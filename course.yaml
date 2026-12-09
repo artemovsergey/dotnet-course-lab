@@ -1,0 +1,39 @@
+course:
+  code: "МДК 01.04"
+  title: "Проектный практикум: от консоли до клиентов"
+  specialty: "09.02.07"
+  qualification: "администратор баз данных"
+  module: "ПМ.01 Разработка и эксплуатация информационных систем"
+  group: "ИБ-243"
+  year: "2026/2027"
+  study_year: 3
+  semester: 5
+  teacher: "Артёмов Сергей Владимирович"
+  repo_slug: "dotnet-course-lab"
+  pages_base: ""
+  stack:
+    - "C#"
+    - ".NET 10"
+    - "ASP.NET Core"
+    - "EF Core"
+    - "SQLite"
+    - "Avalonia"
+    - "React"
+    - "React Native"
+    - "Expo"
+
+hours:
+  total: 18
+  theory: 6
+  practice: 12
+  selfstudy: 0
+  course_design: 0
+  consultation: 0
+  exam: 0
+
+build:
+  docx: false
+  pdf: true
+  pptx: false
+  figures: true
+  book: false

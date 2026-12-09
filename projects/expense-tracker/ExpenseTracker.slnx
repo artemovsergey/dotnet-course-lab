@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/clients/" />
+  <Folder Name="/clients/desktop/">
+    <Project Path="clients/desktop/ExpenseTracker.Avalonia.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/ExpenseTracker.Api/ExpenseTracker.Api.csproj" />
+    <Project Path="src/ExpenseTracker.Console/ExpenseTracker.Console.csproj" />
+    <Project Path="src/ExpenseTracker.Data/ExpenseTracker.Data.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ExpenseTracker.Tests/ExpenseTracker.Tests.csproj" />
+  </Folder>
+</Solution>

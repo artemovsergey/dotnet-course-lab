@@ -1,0 +1,15 @@
+sequenceDiagram
+    autonumber
+    participant C as Клиент<br/>Swagger или curl
+    participant R as ASP.NET Core<br/>маршрутизация
+    participant E as Endpoint<br/>GET /api/expenses
+    participant D as Хранилище<br/>JSON или SQLite
+
+    C->>R: HTTP-запрос<br/>GET /api/expenses
+    R->>R: выбор endpoint<br/>по методу и пути
+    R->>E: вызов обработчика
+    E->>D: запрос данных
+    D-->>E: список расходов
+    E-->>R: объект C#<br/>список Expense
+    R-->>C: 200 OK<br/>application/json
+    Note over C,R: Swagger читает OpenAPI-схему<br/>и строит форму запроса

@@ -1,0 +1,168 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "width": 760,
+  "height": 380,
+  "background": "#F8FAFC",
+  "title": {
+    "text": "Расходы за декабрь 2026",
+    "subtitle": "Сумма по категориям, рубли · источник: GET /api/expenses/summary",
+    "font": "DejaVu Sans",
+    "fontSize": 24,
+    "subtitleFontSize": 13,
+    "subtitleColor": "#64748B",
+    "anchor": "start",
+    "offset": 12
+  },
+  "data": {
+    "values": [
+      {
+        "category": "Учёба",
+        "amount": 1200,
+        "label": "1 200"
+      },
+      {
+        "category": "Еда",
+        "amount": 860,
+        "label": "860"
+      },
+      {
+        "category": "Транспорт",
+        "amount": 845,
+        "label": "845"
+      },
+      {
+        "category": "Сервисы",
+        "amount": 299,
+        "label": "299"
+      }
+    ]
+  },
+  "encoding": {
+    "y": {
+      "field": "category",
+      "type": "nominal",
+      "sort": "-x",
+      "axis": {
+        "title": null,
+        "labelFontSize": 16,
+        "labelColor": "#0F2740",
+        "domain": false,
+        "ticks": false
+      }
+    },
+    "x": {
+      "field": "amount",
+      "type": "quantitative",
+      "axis": {
+        "title": "Сумма, ₽",
+        "titleFontSize": 12,
+        "labelFontSize": 12,
+        "gridColor": "#E2E8F0",
+        "titleColor": "#64748B",
+        "labelColor": "#64748B"
+      },
+      "scale": {
+        "domain": [
+          0,
+          1400
+        ]
+      }
+    },
+    "color": {
+      "field": "category",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "Учёба",
+          "Еда",
+          "Транспорт",
+          "Сервисы"
+        ],
+        "range": [
+          "#8B5CF6",
+          "#F59E0B",
+          "#3B82F6",
+          "#14B8A6"
+        ]
+      },
+      "legend": null
+    },
+    "tooltip": [
+      {
+        "field": "category",
+        "type": "nominal"
+      },
+      {
+        "field": "amount",
+        "type": "quantitative",
+        "title": "Сумма, ₽"
+      }
+    ]
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 6,
+        "height": 34
+      },
+      "encoding": {
+        "y": {
+          "field": "category",
+          "type": "nominal",
+          "sort": [
+            "Учёба",
+            "Еда",
+            "Транспорт",
+            "Сервисы"
+          ]
+        },
+        "x": {
+          "field": "amount",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "category",
+          "type": "nominal",
+          "legend": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 14,
+        "fontWeight": 600,
+        "color": "#0F2740"
+      },
+      "encoding": {
+        "y": {
+          "field": "category",
+          "type": "nominal",
+          "sort": [
+            "Учёба",
+            "Еда",
+            "Транспорт",
+            "Сервисы"
+          ]
+        },
+        "x": {
+          "field": "amount",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "padding": {
+    "left": 14,
+    "top": 6,
+    "right": 8,
+    "bottom": 4
+  }
+}

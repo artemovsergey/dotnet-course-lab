@@ -1,0 +1,45 @@
+direction: right
+
+classes: {
+  step: {
+    style: {
+      fill: "#E6F7F4"
+      stroke: "#14B8A6"
+      font-color: "#0F2740"
+      border-radius: 10
+      font-size: 17
+    }
+  }
+  db: {
+    style: {
+      fill: "#FEF3C7"
+      stroke: "#F59E0B"
+      font-color: "#0F2740"
+      border-radius: 10
+      font-size: 17
+    }
+  }
+  check: {
+    style: {
+      fill: "#DBEAFE"
+      stroke: "#3B82F6"
+      font-color: "#0F2740"
+      border-radius: 10
+      font-size: 17
+    }
+  }
+}
+
+endpoint: "1. Endpoint\nGET /api/expenses" { class: step }
+dbcontext: "2. ExpenseDbContext\nDbSet<Expense>" { class: step }
+linq: "3. LINQ-запрос\nWhere / OrderBy" { class: step }
+sql: "4. SQL\nSELECT … FROM Expenses" { class: check }
+sqlite: "5. SQLite\nфайл expenses.db" { class: db }
+result: "6. Материализация\nList<Expense>" { class: step }
+
+endpoint -> dbcontext
+dbcontext -> linq
+linq -> sql: "перевод выражения"
+sql -> sqlite: "ADO.NET"
+sqlite -> result: "строки → объекты"
+result -> endpoint: "JSON-ответ"

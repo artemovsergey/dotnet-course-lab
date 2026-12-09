@@ -1,0 +1,54 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "width": 720,
+  "height": 300,
+  "background": "#F8FAFC",
+  "padding": {"left": 12, "top": 6, "right": 12, "bottom": 6},
+  "title": {
+    "text": "Локальный API отвечает за миллисекунды",
+    "subtitle": "40 запросов после прогрева, локальная машина · источник: замер curl, 2026-12-09",
+    "font": "DejaVu Sans",
+    "fontSize": 22,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#64748B",
+    "anchor": "start",
+    "offset": 10
+  },
+  "data": {
+    "values": [
+      {"endpoint": "/health", "metric": "медиана", "ms": 0.48},
+      {"endpoint": "/health", "metric": "p95", "ms": 0.65},
+      {"endpoint": "/api/expenses", "metric": "медиана", "ms": 1.03},
+      {"endpoint": "/api/expenses", "metric": "p95", "ms": 1.41},
+      {"endpoint": "/api/expenses/summary", "metric": "медиана", "ms": 0.96},
+      {"endpoint": "/api/expenses/summary", "metric": "p95", "ms": 1.18}
+    ]
+  },
+  "mark": {"type": "bar", "cornerRadiusEnd": 5, "height": 26},
+  "encoding": {
+    "y": {
+      "field": "endpoint",
+      "type": "nominal",
+      "sort": ["/health", "/api/expenses", "/api/expenses/summary"],
+      "axis": {"title": null, "labelFontSize": 13, "labelColor": "#0F2740", "domain": false, "ticks": false}
+    },
+    "x": {
+      "field": "ms",
+      "type": "quantitative",
+      "axis": {"title": "миллисекунды", "titleFontSize": 11, "labelFontSize": 11, "gridColor": "#E2E8F0", "titleColor": "#64748B", "labelColor": "#64748B"},
+      "scale": {"domain": [0, 1.6]}
+    },
+    "yOffset": {"field": "metric", "type": "nominal", "sort": ["медиана", "p95"]},
+    "color": {
+      "field": "metric",
+      "type": "nominal",
+      "scale": {"domain": ["медиана", "p95"], "range": ["#14B8A6", "#94A3B8"]},
+      "legend": {"title": null, "orient": "top", "labelFontSize": 11, "labelColor": "#475569"}
+    },
+    "tooltip": [
+      {"field": "endpoint", "type": "nominal"},
+      {"field": "metric", "type": "nominal"},
+      {"field": "ms", "type": "quantitative", "title": "мс"}
+    ]
+  }
+}

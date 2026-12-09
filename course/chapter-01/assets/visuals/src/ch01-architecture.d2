@@ -1,0 +1,43 @@
+direction: right
+
+classes: {
+  client: {
+    style: {
+      fill: "#E6F7F4"
+      stroke: "#14B8A6"
+      font-color: "#0F2740"
+      border-radius: 8
+      font-size: 18
+    }
+  }
+  server: {
+    style: {
+      fill: "#DBEAFE"
+      stroke: "#3B82F6"
+      font-color: "#0F2740"
+      border-radius: 8
+      font-size: 18
+    }
+  }
+  data: {
+    style: {
+      fill: "#FEF3C7"
+      stroke: "#F59E0B"
+      font-color: "#0F2740"
+      border-radius: 8
+      font-size: 18
+    }
+  }
+}
+
+console: "Консольный отчёт\nExpenseStore + ExpenseReport" { class: client }
+model: "Модель предметной области\nExpense" { class: data }
+api: "REST API\nASP.NET Core Minimal API" { class: server }
+swagger: "Swagger UI\nOpenAPI-схема" { class: client }
+storage: "Хранилище\nJSON-файл или SQLite" { class: data }
+
+console -> model: "читает и пишет"
+api -> model: "те же типы"
+swagger -> api: "HTTP + JSON"
+api -> storage: "EF Core"
+console -> storage: "файл expenses.json"

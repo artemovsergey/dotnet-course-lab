@@ -1,0 +1,102 @@
+schema: 1
+
+course:
+  code: "МДК 01.04"
+  title: "Проектный практикум: от консоли до клиентов"
+  specialty: "09.02.07"
+  group: "ИБ-243"
+  year: "2026/2027"
+  teacher: "Артёмов Сергей Владимирович"
+
+hours:
+  total: 18
+  theory: 6
+  practice: 12
+  course_design: 0
+  selfstudy: 0
+  consultation: 0
+  exam: 0
+
+outcomes:
+  - code: "ПК 1.1"
+    text: "Проектировать и разрабатывать прикладное приложение на .NET"
+  - code: "ПК 1.2"
+    text: "Реализовывать REST API и подключать базу данных"
+  - code: "ОК 2"
+    text: "Организовывать собственную деятельность, выбирать методы решения задач"
+
+sections:
+  - number: 1
+    title: "Консольное приложение и первый HTTP-API"
+    goal: "Собрать модель предметной области, консольный отчёт и REST API со Swagger"
+    lessons:
+      - id: "1-l1"
+        kind: lecture
+        number: 1
+        title: "От модели к HTTP: как устроено приложение"
+        hours: 2
+        prerequisites: []
+        outcomes: ["ПК 1.1", "ОК 2"]
+        sources: ["dotnet", "aspnet", "http"]
+        file: "course/chapter-01/lecture-01.md"
+        planned: false
+      - id: "1-p1"
+        kind: practice
+        number: 1
+        title: "Консольный учёт расходов и первый API"
+        hours: 4
+        prerequisites: ["1-l1"]
+        outcomes: ["ПК 1.1", "ОК 2"]
+        sources: ["dotnet", "aspnet", "http"]
+        file: "course/chapter-01/practice-01.md"
+        planned: false
+
+  - number: 2
+    title: "Данные, EF Core и DBeaver"
+    goal: "Перевести API на базу данных, увидеть таблицы в DBeaver и проверить CRUD"
+    lessons:
+      - id: "2-l2"
+        kind: lecture
+        number: 2
+        title: "База данных, EF Core и SQL: где живут данные"
+        hours: 2
+        prerequisites: ["1-p1"]
+        outcomes: ["ПК 1.2", "ОК 2"]
+        sources: ["efcore", "sqlite", "dbeaver"]
+        file: "course/chapter-02/lecture-02.md"
+        planned: false
+      - id: "2-p2"
+        kind: practice
+        number: 2
+        title: "CRUD API на SQLite и DBeaver"
+        hours: 4
+        prerequisites: ["2-l2"]
+        outcomes: ["ПК 1.2", "ОК 2"]
+        sources: ["efcore", "sqlite", "dbeaver"]
+        file: "course/chapter-02/practice-02.md"
+        planned: false
+
+  - number: 3
+    title: "Один API — три клиента"
+    goal: "Подключить Avalonia, React и React Native к одному API"
+    lessons:
+      - id: "3-l3"
+        kind: lecture
+        number: 3
+        title: "Один API — три клиента: Avalonia, React, React Native"
+        hours: 2
+        prerequisites: ["2-p2"]
+        outcomes: ["ПК 1.1", "ПК 1.2", "ОК 2"]
+        sources: ["avalonia", "react", "expo"]
+        file: "course/chapter-03/lecture-03.md"
+        planned: false
+      - id: "3-p3"
+        kind: practice
+        number: 3
+        title: "Avalonia, React и React Native на одном API"
+        hours: 4
+        prerequisites: ["3-l3"]
+        outcomes: ["ПК 1.1", "ПК 1.2", "ОК 2"]
+        sources: ["avalonia", "react", "expo"]
+        file: "course/chapter-03/practice-03.md"
+        planned: false

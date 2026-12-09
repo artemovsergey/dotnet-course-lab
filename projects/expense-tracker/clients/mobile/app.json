@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "ExpenseTracker",
+    "slug": "expense-tracker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#EEF2F7",
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "platforms": ["web", "ios", "android"]
+  }
+}
