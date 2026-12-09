@@ -73,7 +73,7 @@ code span.fl { color: #f67400; }
 code span.fu { color: #8e44ad; }
 code span.im { color: #27ae60; }
 code span.in { color: #c45b00; }
-code span.kw { color: #cfcfc2; font-weight: bold; }
+code span.kw { color: #f0c674; font-weight: bold; }
 code span.op { color: #cfcfc2; }
 code span.ot { color: #27ae60; }
 code span.pp { color: #27ae60; }
