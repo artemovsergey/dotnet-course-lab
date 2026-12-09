@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTTP-запрос вживую — интерактив</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root { --navy:#0f2740; --accent:#14b8a6; --amber:#f59e0b; --ink:#1f2d3d; --muted:#64748b; --line:#d8dee7; --bg:#fbfcfd; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--bg); font:16px/1.55 "PT Serif", Georgia, serif; }
+header.site { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; align-items:baseline; padding:1rem 1.25rem; border-bottom:3px solid var(--navy); background:#fff; }
+header.site .brand { font:700 1rem "Inter", Arial, sans-serif; color:var(--navy); text-decoration:none; }
+header.site nav { margin-left:auto; display:flex; gap:1rem; font: .9rem "Inter", Arial, sans-serif; }
+header.site nav a { color:var(--muted); text-decoration:none; }
+header.site nav a:hover { color:var(--accent); }
+main { max-width:1000px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+h1, h2 { font-family:"Inter", Arial, sans-serif; color:var(--navy); line-height:1.2; }
+h1 { font-size:2rem; margin:0 0 .5rem; }
+h2 { font-size:1.3rem; margin:2rem 0 .75rem; }
+.lead { color:var(--muted); max-width:760px; }
+.flow { display:flex; align-items:center; gap:.35rem; margin:1.5rem 0 1rem; overflow-x:auto; padding:.5rem 0; }
+.node { flex:0 0 auto; border:2px solid var(--line); background:#fff; border-radius:10px; padding:.7rem .9rem; font:600 .85rem "Inter", Arial, sans-serif; color:var(--navy); cursor:pointer; transition:.2s; }
+.node.active { border-color:var(--accent); background:#e8f7f4; box-shadow:0 0 0 4px #14b8a622; transform:translateY(-2px); }
+.node.done { border-color:#99e9f2; }
+.arrow { color:var(--muted); font-size:1.2rem; }
+.panel { background:#fff; border:1px solid var(--line); border-left:5px solid var(--accent); border-radius:10px; padding:1rem 1.15rem; min-height:118px; }
+.panel .step-no { font: .75rem "Inter", Arial, sans-serif; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); }
+.panel h3 { margin:.15rem 0 .35rem; font:700 1.15rem "Inter", Arial, sans-serif; color:var(--navy); }
+.panel p { margin:0; }
+.controls { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
+button { font:600 .9rem "Inter", Arial, sans-serif; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--navy); padding:.55rem .9rem; cursor:pointer; }
+button.primary { background:var(--navy); color:#fff; border-color:var(--navy); }
+button:hover { border-color:var(--accent); }
+button:disabled { opacity:.45; cursor:not-allowed; }
+.quiz { background:#fff; border:1px solid var(--line); border-radius:10px; padding:1rem 1.15rem; margin-top:.75rem; }
+.quiz p { margin:.2rem 0 .7rem; font-weight:600; }
+.answers { display:flex; flex-wrap:wrap; gap:.5rem; }
+.answers button.correct { background:#e6f4ea; border-color:#1b6b34; color:#1b6b34; }
+.answers button.wrong { background:#fdecec; border-color:#b42318; color:#b42318; }
+.feedback { margin-top:.65rem; font-size:.92rem; color:var(--muted); min-height:1.4em; }
+.note { margin-top:2rem; padding:.9rem 1rem; border-left:3px solid var(--amber); background:#fff8e8; font-size:.92rem; }
+footer { max-width:1000px; margin:0 auto; padding:1rem 1.25rem 2rem; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }
+@media (max-width:720px) {
+  .flow { align-items:stretch; }
+  .node { padding:.55rem .65rem; font-size:.78rem; }
+  .arrow { display:none; }
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">МДК 01.04 · Проектный практикум</a>
+  <nav>
+    <a href="../index.html#lectures">Лекции</a>
+    <a href="../index.html#practices">Практики</a>
+    <a href="../tools.html">Инструменты</a>
+  </nav>
+</header>
+<main>
+  <h1>HTTP-запрос вживую</h1>
+  <p class="lead">Один клик — один шаг. Посмотрите, как запрос проходит от клиента до базы и обратно. Это не картинка: кнопки меняют состояние схемы.</p>
+
+  <div class="flow" id="flow">
+    <button class="node active" data-step="0">Клиент</button><span class="arrow">→</span>
+    <button class="node" data-step="1">Endpoint</button><span class="arrow">→</span>
+    <button class="node" data-step="2">EF Core</button><span class="arrow">→</span>
+    <button class="node" data-step="3">SQLite</button><span class="arrow">→</span>
+    <button class="node" data-step="4">JSON</button><span class="arrow">→</span>
+    <button class="node" data-step="5">Клиент</button>
+  </div>
+
+  <div class="panel" id="panel" aria-live="polite"></div>
+  <div class="controls">
+    <button id="prev">← Назад</button>
+    <button class="primary" id="next">Дальше →</button>
+    <button id="play">▶ Авто</button>
+  </div>
+
+  <h2>Проверьте себя</h2>
+  <div class="quiz">
+    <p>Что вернёт <code>GET /api/expenses</code>?</p>
+    <div class="answers" data-correct="0">
+      <button>JSON-массив расходов</button>
+      <button>HTML-страницу</button>
+      <button>SQL-запрос</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+  <div class="quiz">
+    <p>Где живёт правило расчёта итоговой суммы?</p>
+    <div class="answers" data-correct="0">
+      <button>В модели и сценарии</button>
+      <button>В CSS</button>
+      <button>В каждом клиенте отдельно</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+  <div class="quiz">
+    <p>Что означает p95 задержки?</p>
+    <div class="answers" data-correct="1">
+      <button>Среднее время ответа</button>
+      <button>95% запросов быстрее этого времени</button>
+      <button>Максимальное время ответа</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="note">Схема повторяет реальный путь из лекции 1: <code>GET /api/expenses</code> → Minimal API → EF Core → SQLite → JSON. Числа задержки на графике в лекции получены 40 замерами после прогрева.</div>
+</main>
+<footer>Интерактив собран на чистом HTML/CSS/JS и публикуется на GitHub Pages вместе с курсом.</footer>
+<script>
+const steps = [
+  { title: 'Клиент отправляет запрос', text: 'Браузер, Avalonia или Expo вызывает GET /api/expenses. В запросе нет SQL — только URL и заголовки.' },
+  { title: 'Endpoint принимает запрос', text: 'Minimal API находит маршрут /api/expenses, проверяет параметры и вызывает обработчик.' },
+  { title: 'EF Core строит SQL', text: 'DbContext переводит LINQ-запрос в SQL. Код на C# не знает, как именно база будет искать строки.' },
+  { title: 'SQLite выполняет SELECT', text: 'База читает таблицу Expenses и возвращает строки. Здесь важно, есть ли индекс и сколько данных.' },
+  { title: 'API собирает JSON', text: 'Строки превращаются в DTO: id, title, amount, category, spentAt. Клиент получает данные и код 200.' },
+  { title: 'Клиент рисует результат', text: 'React, Avalonia или Expo показывает карточки и таблицу. Сумма считается по правилу, а не заново в каждом клиенте.' }
+];
+let current = 0, timer = null;
+const nodes = [...document.querySelectorAll('.node')];
+const panel = document.getElementById('panel');
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+const play = document.getElementById('play');
+
+function render() {
+  nodes.forEach((node, index) => {
+    node.classList.toggle('active', index === current);
+    node.classList.toggle('done', index < current);
+  });
+  const step = steps[current];
+  panel.innerHTML = `<div class="step-no">Шаг ${current + 1} из ${steps.length}</div><h3>${step.title}</h3><p>${step.text}</p>`;
+  prev.disabled = current === 0;
+  next.disabled = current === steps.length - 1;
+}
+function go(index) { current = Math.max(0, Math.min(steps.length - 1, index)); render(); }
+nodes.forEach(node => node.addEventListener('click', () => go(Number(node.dataset.step))));
+prev.addEventListener('click', () => go(current - 1));
+next.addEventListener('click', () => go(current + 1));
+play.addEventListener('click', () => {
+  if (timer) { clearInterval(timer); timer = null; play.textContent = '▶ Авто'; return; }
+  if (current === steps.length - 1) go(0);
+  play.textContent = '❚❚ Пауза';
+  timer = setInterval(() => {
+    if (current === steps.length - 1) { clearInterval(timer); timer = null; play.textContent = '▶ Авто'; return; }
+    go(current + 1);
+  }, 1600);
+});
+document.querySelectorAll('.answers').forEach(box => {
+  box.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || box.dataset.answered) return;
+    const correct = Number(box.dataset.correct);
+    const index = [...box.querySelectorAll('button')].indexOf(button);
+    box.dataset.answered = '1';
+    button.classList.add(index === correct ? 'correct' : 'wrong');
+    if (index !== correct) box.querySelectorAll('button')[correct].classList.add('correct');
+    const feedback = box.parentElement.querySelector('.feedback');
+    feedback.textContent = index === correct ? 'Верно.' : 'Не совсем: правильный вариант подсвечен зелёным.';
+  });
+});
+render();
+</script>
+</body>
+</html>

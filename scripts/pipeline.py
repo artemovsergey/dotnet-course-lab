@@ -217,7 +217,16 @@ def find_reports(stem: str) -> list[Path]:
         return []
     found = [p for p in docs.glob(f"{stem}-review*.md")]
     found += [p for p in docs.glob(f"{stem}-recheck*.md")]
-    return sorted(set(found), key=lambda p: (p.stat().st_mtime, p.name))
+
+    def order(path: Path) -> tuple[int, str]:
+        match = re.search(r"-recheck-(\d+)\.md$", path.name)
+        if match:
+            return int(match.group(1)), path.name
+        if path.name == f"{stem}-review.md":
+            return 0, path.name
+        return 0, path.name
+
+    return sorted(set(found), key=order)
 
 
 def student_reports(lesson_id: str) -> list[Path]:
@@ -916,7 +925,7 @@ def stage_artifact_paths(stage: int, target: Target | None) -> list[str]:
     static = {
         0: ["course.yaml", "AGENTS.md", "syllabus/normative.yml"],
         1: ["syllabus/rp.md", "syllabus/rp.yml"],
-        2: ["ktp.md", "ktp.yml"],
+        2: ["syllabus/ktp.md", "syllabus/ktp.yml"],
         3: ["plan.yml", "docs/plan-review.md"],
         5: ["dist/umk/umk.md"],
         6: ["dist/site/index.html"],
@@ -1665,7 +1674,7 @@ def write_blocked(target: Target, attempts: int, reason: str) -> None:
     text = f"""
 ## {stamp} — {target.key}
 
-- Этап: {target.stage} — {STAGE_TITLES[target.stage]}
+- Этап: {stage_no(target.stage)} — {STAGE_TITLES[target.stage]}
 - Артефакт: `{target.object}`
 - Попыток: {attempts}
 - Причина: {reason}
@@ -2040,7 +2049,7 @@ def _run_loop(
                             "after": after_sha,
                         }
                     )
-                    write_feedback(target, attempt, last_reason, evidence)
+                    feedback = write_feedback(target, attempt, last_reason, evidence)
                     print(f"НЕ ПРОЙДЕНО: {last_reason}")
                     print(f"Замечания: {feedback.relative_to(ROOT)}")
                     if once:

@@ -1,7 +1,7 @@
 ---
 description: Архитектор начального контура — создаёт репозиторий предмета, рабочую программу и КТП по нормативным документам и шаблонам. Материалы занятий не пишет.
 mode: all
-model: opencode-go/deepseek-v4.1-flash
+model: opencode-go/glm-5.4
 permissions:
   - action: edit
     resource: "*"

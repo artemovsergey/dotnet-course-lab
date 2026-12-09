@@ -83,11 +83,12 @@ course-<slug>/
 Требования к модели, поведение без vision и shell, протокол сравнения моделей —
 `docs/model-portability.md`. Менять модель роли — решение преподавателя.
 
-Сейчас все десять агентов запускаются на одной бесплатной тестовой модели
-`opencode-go/deepseek-v4.1-flash`. Модель явно записана в каждом
-`.opencode/agents/*.md`; профили `deepseek`, `now`, `quality`, `hybrid`
-лежат в `.agents/model-profiles.yml` и пока не применяются. Разводить модели
-по ролям будем следующим этапом.
+Сейчас в проекте применён профиль `frontier`: сильные модели стоят на
+лекторе, практике, методисте и презентациях, рабочая лошадка
+`opencode-go/deepseek-v4.1-flash` — на планировщике, студенте, УМК и сборке.
+Профили `deepseek`, `now`, `quality`, `hybrid`, `frontier` лежат в
+`.agents/model-profiles.yml`; базовая сборка — `.agents/model-baselines/all-flash.yml`.
+Откат: `python3 scripts/set_agents_model.py --restore-baseline all-flash --global`.
 
 Новый инструмент или агент вводится только после измерения «с ним / без него».
 Проверка остаётся на границе этапа, а не после каждого действия агента;

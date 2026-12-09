@@ -41,6 +41,46 @@ tools:
       - label: Три клиента
         href: chapter-03/assets/visuals/ch03-clients.png
 
+  - name: Excalidraw
+    tag: доска
+    what: >-
+      Презентация-доска к лекции 1: 8 кадров 1600×900, заголовок, тезисы,
+      JSON и встроенные схемы. Исходник .excalidraw редактируется, PNG — для
+      просмотра на телефоне.
+    links:
+      - label: Доска (PNG)
+        href: presentations/1-l1/board.png
+      - label: Исходник .excalidraw
+        href: presentations/1-l1/board.excalidraw
+      - label: Лекция 1
+        href: chapter-01/lecture-01.html
+
+  - name: HTML-слайды на CSS/JS
+    tag: презентация
+    what: >-
+      Отдельная колода на 8 слайдов: стрелки, пробел, F — полный экран,
+      прогресс и точки навигации. Без фреймворков и CDN, открывается
+      прямо на GitHub Pages и с телефона.
+    links:
+      - label: Открыть слайды
+        href: slides/1-l1.html
+      - label: Доска Excalidraw
+        href: presentations/1-l1/board.png
+      - label: Лекция 1
+        href: chapter-01/lecture-01.html
+
+  - name: Интерактив на HTML/CSS/JS
+    tag: динамика
+    what: >-
+      Пошаговая схема HTTP-запроса: кнопки «Дальше», «Назад» и «Авто»
+      подсвечивают путь клиент → endpoint → EF Core → SQLite → JSON.
+      Плюс три вопроса с мгновенной проверкой ответа.
+    links:
+      - label: Открыть интерактив
+        href: interactive/request.html
+      - label: Лекция 1
+        href: chapter-01/lecture-01.html
+
   - name: Vega-Lite
     tag: графики
     what: >-

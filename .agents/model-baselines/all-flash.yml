@@ -1,0 +1,14 @@
+name: all-flash
+saved: '2026-12-09'
+note: ''
+roles:
+  course-architect-agent: opencode-go/deepseek-v4.1-flash
+  course-planner-agent: opencode-go/deepseek-v4.1-flash
+  lecturer-agent: opencode-go/deepseek-v4.1-flash
+  methodist-agent: opencode-go/deepseek-v4.1-flash
+  practitioner-agent: opencode-go/deepseek-v4.1-flash
+  presentation-board-agent: opencode-go/deepseek-v4.1-flash
+  presentation-html-agent: opencode-go/deepseek-v4.1-flash
+  presenter-agent: opencode-go/deepseek-v4.1-flash
+  student-agent: opencode-go/deepseek-v4.1-flash
+  umk-agent: opencode-go/deepseek-v4.1-flash

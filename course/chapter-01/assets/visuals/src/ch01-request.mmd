@@ -10,6 +10,6 @@ sequenceDiagram
     R->>E: вызов обработчика
     E->>D: запрос данных
     D-->>E: список расходов
-    E-->>R: объект C#<br/>список Expense
+    E-->>R: список Expense
     R-->>C: 200 OK<br/>application/json
     Note over C,R: Swagger читает OpenAPI-схему<br/>и строит форму запроса

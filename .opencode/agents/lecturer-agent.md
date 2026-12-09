@@ -1,7 +1,7 @@
 ---
 description: Пишет учебную лекцию по одному занятию из plan.yml, проверяет по чек-листу и возвращает отчёт. Практики, СР и презентации не пишет.
 mode: all
-model: opencode-go/deepseek-v4.1-flash
+model: opencode-go/gemini-4-argon
 permissions:
   - action: edit
     resource: "*"
@@ -54,11 +54,11 @@ permissions:
 1. Загрузи скилл `write-deep-lecture` и работай по нему.
 2. Сверь тему, часы, outcomes и путь файла с `plan.yml`. Ничего из этого не
    меняй.
-3. Собери источники: официальная документация TypeScript, React Native,
-   Expo, React Navigation, SQLite; Context7 и ms_learn — для актуальных
-   API. Спорный факт — два источника.
-4. Напиши лекцию по структуре скилла. Код — на TypeScript, если в
-   `course.yaml` не указано иное.
+3. Собери источники по стеку из `course.yaml`: официальная документация
+   языка и библиотек курса; Context7 и ms_learn — для актуальных API.
+   Спорный факт — два источника.
+4. Напиши лекцию по структуре скилла. Язык и стек — из `course.yaml`,
+   без подстановки стека другого курса.
 5. Дополни `syllabus/sources.yml` только тем, что реально открыл.
 6. Поставь в frontmatter `planned: false`.
 7. Пройди чек-лист скилла. Проверь объём, один H1, обязательные разделы,

@@ -1,0 +1,61 @@
+direction: down
+
+classes: {
+  stage: {
+    style: {
+      fill: "#F8FAFC"
+      stroke: "#0F2740"
+      stroke-width: 2
+      border-radius: 8
+      font-size: 18
+    }
+  }
+  gate: {
+    style: {
+      fill: "#ECFDF5"
+      stroke: "#14B8A6"
+      stroke-width: 2
+      border-radius: 8
+      font-size: 14
+      font-color: "#0F2740"
+    }
+  }
+  publish: {
+    style: {
+      fill: "#0F2740"
+      stroke: "#0F2740"
+      font-color: "#F8FAFC"
+      border-radius: 8
+      font-size: 18
+    }
+  }
+}
+
+repo: "1 · Репозиторий\ncourse.yaml · AGENTS.md\nsyllabus/" {class: stage}
+rp: "2 · Рабочая программа\nrp.md · rp.yml · rp.docx" {class: stage}
+ktp: "3 · КТП\nktp.md · ktp.yml · заготовки" {class: stage}
+plan: "4 · План\nplan.yml · README.md" {class: stage}
+materials: "5 · Материалы\nлекции · практики · презентации" {class: stage}
+umk: "6 · УМК\nтитул · РП · КТП · приложения" {class: stage}
+publish: "7 · Публикация\nсайт · PDF · LMS" {class: publish}
+
+g1: "check_repo.py" {class: gate}
+g2: "методист: РП/КТП" {class: gate}
+g3: "check_ktp.py + методист" {class: gate}
+g4: "build_plan --check\nbuild_readme --check" {class: gate}
+g5: "check_materials\nexec_examples\ndotnet test\nметодист + студент" {class: gate}
+g6: "build_umk.py\nметодист: оформление" {class: gate}
+g7: "build_site.py\ncheck_links.py\nPages" {class: gate}
+
+repo -> rp -> ktp -> plan -> materials -> umk -> publish
+repo -> g1: "ворота" {style.stroke-dash: 3; style.stroke: "#14B8A6"}
+rp -> g2: "ворота" {style.stroke-dash: 3; style.stroke: "#14B8A6"}
+ktp -> g3: "ворота" {style.stroke-dash: 3; style.stroke: "#14B8A6"}
+plan -> g4: "ворота" {style.stroke-dash: 3; style.stroke: "#14B8A6"}
+materials -> g5: "ворота" {style.stroke-dash: 3; style.stroke: "#14B8A6"}
+umk -> g6: "ворота" {style.stroke-dash: 3; style.stroke: "#14B8A6"}
+publish -> g7: "ворота" {style.stroke-dash: 3; style.stroke: "#14B8A6"}
+
+return: "return_to: назад к самому раннему дефекту" {class: gate}
+g5 -> return: "провал" {style.stroke: "#F59E0B"; style.stroke-width: 2}
+return -> rp: "" {style.stroke: "#F59E0B"; style.stroke-dash: 4}

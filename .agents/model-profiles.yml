@@ -64,6 +64,22 @@ profiles:
       lecturer-agent: opencode-go/gemini-4-argon
       methodist-agent: opencode-go/kimi-k3.1-pro
 
+  # Пользовательский фронтир: сильные модели на производящих и проверяющих
+  # ролях, рабочая лошадка — на механике. Состав выбран вручную:
+  # kimi — методист, minimax — сценарий и HTML-слайды, qwen — практика,
+  # glm — архитектор и доска, gemini — лекция; flash — планировщик, студент, УМК.
+  frontier:
+    description: "Фронтир по ролям: gemini/kimi/qwen/minimax/glm + flash на механике"
+    roles:
+      "*": opencode-go/deepseek-v4.1-flash
+      course-architect-agent: opencode-go/glm-5.4
+      lecturer-agent: opencode-go/gemini-4-argon
+      practitioner-agent: opencode-go/qwen4-max
+      presenter-agent: opencode-go/minimax-m4
+      presentation-html-agent: opencode-go/minimax-m4
+      presentation-board-agent: opencode-go/glm-5.4
+      methodist-agent: opencode-go/kimi-k3.1-pro
+
 # Как добавить профиль:
 #   1. проверить каждую модель живым запросом;
 #   2. дописать блок в profiles;

@@ -525,7 +525,13 @@ def presentation_path(root: Path, lesson: dict) -> Path | None:
         return None
     source_path = Path(source)
     name = source_path.stem.replace('lecture-', 'presentation-') + '.md'
-    return root / 'presentations' / source_path.parent.name / name
+    standard = root / 'presentations' / source_path.parent.name / name
+    if standard.exists():
+        return standard
+    # Доска и HTML-слайды могут лежать рядом с лекцией: course/chapter-01/
+    # presentation-01.md. Это тот же источник, просто другая раскладка.
+    near_lesson = root / source_path.parent / name
+    return near_lesson if near_lesson.exists() else standard
 
 
 def check_presentation(where: str, root: Path, source: Path, body: str, report: Report, required: bool) -> None:
@@ -586,15 +592,18 @@ def check_presentation(where: str, root: Path, source: Path, body: str, report: 
     built = root / 'presentations' / 'built'
     lesson_dir = built / where
     if lesson_dir.exists():
-        if not (lesson_dir / 'index.html').exists():
-            report.error(where, 'в собранной презентации нет index.html')
-        pdfs = list(lesson_dir.glob('*.pdf'))
-        if not pdfs:
-            report.error(where, 'нет PDF презентации: печать не выполнялась')
-        else:
-            for pdf in pdfs:
-                if pdf.read_bytes()[:5] != b'%PDF-' or pdf.stat().st_size < 10 * 1024:
-                    report.error(where, f'{pdf.name}: пустой или подозрительно маленький PDF')
+        has_html = (lesson_dir / 'index.html').exists()
+        has_board = (lesson_dir / 'board.excalidraw').exists() or (lesson_dir / 'board.png').exists()
+        if not has_html and not has_board:
+            report.error(where, 'в собранной презентации нет ни index.html, ни доски')
+        if has_html:
+            pdfs = list(lesson_dir.glob('*.pdf'))
+            if not pdfs:
+                report.error(where, 'нет PDF презентации: печать не выполнялась')
+            else:
+                for pdf in pdfs:
+                    if pdf.read_bytes()[:5] != b'%PDF-' or pdf.stat().st_size < 10 * 1024:
+                        report.error(where, f'{pdf.name}: пустой или подозрительно маленький PDF')
 
 
 # --- main -----------------------------------------------------------------

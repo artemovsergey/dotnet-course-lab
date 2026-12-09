@@ -1,7 +1,7 @@
 ---
 description: Независимый методист — проверяет РП, КТП и материалы по рубрикам со шкалой и порогами, запускает разрешённые проверки, возвращает отчёт с вердиктом и отпечатком проверенной версии. Файлы не правит, кроме собственного отчёта проверки.
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash
+model: opencode-go/kimi-k3.1-pro
 permissions:
   - action: edit
     resource: "*"
@@ -158,7 +158,7 @@ scores:
 
 | Команда | Код | Итог |
 |---------|-----|------|
-| `python3 scripts/check_materials.py course/chapter-01/lecture-01.md` | 0 | ошибок нет |
+| `python3 scripts/check_materials.py .` | 0 | ошибок нет |
 
 **Можно ли отдавать преподавателю:** да / после исправлений / нет
 ```

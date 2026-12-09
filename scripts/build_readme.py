@@ -90,6 +90,7 @@ def readme_text(plan: dict, meta: dict) -> str:
             f"- [Лекции]({pages}/#lectures)",
             f"- [Практики]({pages}/#practices)",
             f"- [Инструменты, которыми сделан курс]({pages}/tools.html)",
+            f"- [Интерактив: HTTP-запрос вживую]({pages}/interactive/request.html)",
             "",
         ])
     block = testing_block(meta)
@@ -130,6 +131,7 @@ def readme_text(plan: dict, meta: dict) -> str:
             lid = str(lesson.get("id") or "")
             base = ROOT / "presentations" / "built" / lid
             slides = base / "index.html"
+            html_deck = ROOT / "templates" / "slides" / f"{lid}.html"
             pdf = base / "course.pdf"
             board = base / "board.excalidraw"
             preview = base / "board.png"
@@ -139,6 +141,7 @@ def readme_text(plan: dict, meta: dict) -> str:
                     "label": label,
                     "id": lid,
                     "slides": "1" if slides.exists() else "",
+                    "html": "1" if html_deck.exists() else "",
                     "pdf": "1" if pdf.exists() else "",
                     "board": "1" if board.exists() else "",
                     "preview": "1" if preview.exists() else "",
@@ -153,6 +156,10 @@ def readme_text(plan: dict, meta: dict) -> str:
         for deck in presentations:
             label = deck["label"]
             lid = deck["id"]
+            if deck["html"]:
+                target = (f"{pages}/slides/{lid}.html"
+                          if pages else f"templates/slides/{lid}.html")
+                lines.append(f"- [{label} (HTML-слайды)]({target})")
             if deck["pdf"]:
                 target = (f"{pages}/presentations/{lid}/course.pdf"
                           if pages else f"presentations/built/{lid}/course.pdf")
@@ -169,8 +176,8 @@ def readme_text(plan: dict, meta: dict) -> str:
                 lines.append(f"- [{label} (общий предпросмотр доски, PNG 1600 px)]({target})")
         lines.extend([
             "",
-            "PDF и доска Excalidraw — основные форматы презентации. HTML-сборка",
-            "остаётся экспериментальной и в студенческом README не публикуется.",
+            "PDF, доска Excalidraw и HTML-слайды публикуются на сайте курса.",
+            "Слайды открываются в браузере: стрелки листают, F — полный экран.",
         ])
         lines.append("")
 

@@ -18,3 +18,5 @@ dist/
 projects/**/*.db
 projects/**/expenses.json
 .opencode/agents.bak-*/
+course/**/assets/exec/**/bin/
+course/**/assets/exec/**/obj/

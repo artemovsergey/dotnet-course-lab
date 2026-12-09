@@ -28,7 +28,7 @@ outcomes:
 sections:
   - number: 1
     title: "Консольное приложение и первый HTTP-API"
-    goal: "Собрать модель предметной области, консольный отчёт и REST API со Swagger"
+    goal: "Собрать модель предметной области, консольный отчёт, REST API со Swagger и измерить задержку"
     lessons:
       - id: "1-l1"
         kind: lecture
@@ -37,7 +37,7 @@ sections:
         hours: 2
         prerequisites: []
         outcomes: ["ПК 1.1", "ОК 2"]
-        sources: ["dotnet", "aspnet", "http"]
+        sources: ["dotnet", "aspnet", "http", "efcore", "sqlite"]
         file: "course/chapter-01/lecture-01.md"
         planned: false
       - id: "1-p1"

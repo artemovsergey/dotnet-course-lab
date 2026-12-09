@@ -6,6 +6,7 @@
 - [Лекции](https://artemovsergey.github.io/dotnet-course-lab/#lectures)
 - [Практики](https://artemovsergey.github.io/dotnet-course-lab/#practices)
 - [Инструменты, которыми сделан курс](https://artemovsergey.github.io/dotnet-course-lab/tools.html)
+- [Интерактив: HTTP-запрос вживую](https://artemovsergey.github.io/dotnet-course-lab/interactive/request.html)
 
 ## Объём
 
@@ -26,6 +27,15 @@
 
 - [Лекция 3. Один API — три клиента: Avalonia, React, React Native](course/chapter-03/lecture-03.md)
 - [Практика 3. Avalonia, React и React Native на одном API](course/chapter-03/practice-03.md)
+
+## Презентации
+
+- [Лекция 1 (HTML-слайды)](https://artemovsergey.github.io/dotnet-course-lab/slides/1-l1.html)
+- [Лекция 1 (доска Excalidraw)](https://artemovsergey.github.io/dotnet-course-lab/presentations/1-l1/board.excalidraw)
+- [Лекция 1 (общий предпросмотр доски, PNG 1600 px)](https://artemovsergey.github.io/dotnet-course-lab/presentations/1-l1/board.png)
+
+PDF, доска Excalidraw и HTML-слайды публикуются на сайте курса.
+Слайды открываются в браузере: стрелки листают, F — полный экран.
 
 ## Дополнительно
 

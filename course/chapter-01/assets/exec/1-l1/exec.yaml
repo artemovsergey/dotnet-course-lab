@@ -1,0 +1,3 @@
+workdir: demo
+setup:
+  - dotnet build -c Release -v q

@@ -48,9 +48,42 @@ a { color: #0b6f8a; }
 table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .93rem; }
 th, td { border: 1px solid var(--line); padding: .45rem .6rem; text-align: left; vertical-align: top; }
 th { background: #eef2f6; font-family: "Inter", Arial, sans-serif; font-size: .85rem; }
-pre { background: var(--code); color: #f8fafc; padding: .85rem 1rem; border-radius: 8px;
+pre { background: #232629; color: #cfcfc2; padding: .85rem 1rem; border-radius: 8px;
   overflow-x: auto; font-size: .84rem; line-height: 1.45; }
+pre code { color: inherit; display: block; }
 code { font-family: "JetBrains Mono", Consolas, monospace; font-size: .88em; }
+/* Pandoc skylighting, тема breezedark */
+code span { color: #cfcfc2; }
+code span.al { color: #95da4c; background-color: #4d1f24; font-weight: bold; }
+code span.an { color: #3f8058; }
+code span.at { color: #2980b9; }
+code span.bn { color: #f67400; }
+code span.bu { color: #7f8c8d; }
+code span.cf { color: #fdbc4b; font-weight: bold; }
+code span.ch { color: #3daee9; }
+code span.cn { color: #27aeae; font-weight: bold; }
+code span.co { color: #7a7c7d; }
+code span.cv { color: #7f8c8d; }
+code span.do { color: #a43340; }
+code span.dt { color: #2980b9; }
+code span.dv { color: #f67400; }
+code span.er { color: #da4453; text-decoration: underline; }
+code span.ex { color: #0099ff; font-weight: bold; }
+code span.fl { color: #f67400; }
+code span.fu { color: #8e44ad; }
+code span.im { color: #27ae60; }
+code span.in { color: #c45b00; }
+code span.kw { color: #cfcfc2; font-weight: bold; }
+code span.op { color: #cfcfc2; }
+code span.ot { color: #27ae60; }
+code span.pp { color: #27ae60; }
+code span.re { color: #2980b9; background-color: #153042; }
+code span.sc { color: #3daee9; }
+code span.ss { color: #da4453; }
+code span.st { color: #f44f4f; }
+code span.va { color: #27aeae; }
+code span.vs { color: #da4453; }
+code span.wa { color: #da4453; }
 p code, li code, td code { background: #eef2f6; padding: .05rem .3rem; border-radius: 4px; }
 blockquote { margin: 1rem 0; padding: .5rem 1rem; border-left: 3px solid var(--accent);
   background: #f1fbf9; color: #20404a; }
@@ -99,6 +132,7 @@ HEADER = """\
     <a href="{root}index.html#lectures">Лекции</a>
     <a href="{root}index.html#practices">Практики</a>
     <a href="{root}tools.html">Инструменты</a>
+    {interactive_link}
     {umk_link}
   </nav>
 </header>
@@ -159,7 +193,8 @@ def course_meta() -> dict:
 
 def pandoc(md_text: str, source: Path, shift: int = 0) -> str:
     res = subprocess.run(
-        ["pandoc", "-f", "markdown", "-t", "html5", "--wrap=none"],
+        ["pandoc", "-f", "markdown", "-t", "html5", "--wrap=none",
+         "--highlight-style=breezedark"],
         input=md_text, capture_output=True, text=True,
     )
     if res.returncode != 0:
@@ -187,7 +222,7 @@ def copy_assets() -> int:
             continue
         if dst_dir.exists():
             shutil.rmtree(dst_dir)
-        shutil.copytree(src_dir, dst_dir)
+        shutil.copytree(src_dir, dst_dir, ignore=shutil.ignore_patterns("exec"))
         copied += len(list(dst_dir.rglob("*")))
     return copied
 
@@ -213,15 +248,41 @@ def copy_built_presentations() -> int:
     return copied
 
 
+def copy_interactive() -> int:
+    source = ROOT / "templates" / "interactive"
+    if not source.exists():
+        return 0
+    target = SITE / "interactive"
+    if target.exists():
+        shutil.rmtree(target)
+    shutil.copytree(source, target)
+    return len(list(target.rglob("*")))
+
+
+def copy_slides() -> int:
+    source = ROOT / "templates" / "slides"
+    if not source.exists():
+        return 0
+    target = SITE / "slides"
+    if target.exists():
+        shutil.rmtree(target)
+    shutil.copytree(source, target)
+    return len(list(target.rglob("*")))
+
+
 def write_page(rel: str, title: str, body: str, meta: dict, root: str) -> None:
     umk_link = ""
     if (ROOT / "dist" / "umk" / "umk.md").exists():
         umk_link = f'<a href="{root}umk.html">УМК</a>'
+    interactive_link = ""
+    if (ROOT / "templates" / "interactive" / "request.html").exists():
+        interactive_link = f'<a href="{root}interactive/request.html">Интерактив</a>'
     page = PAGE.format(
         title=title,
         root=root,
         header=HEADER.format(root=root, code=meta.get("code", ""),
-                             title=meta.get("title", ""), umk_link=umk_link),
+                             title=meta.get("title", ""), umk_link=umk_link,
+                             interactive_link=interactive_link),
         body=body,
         footer=FOOTER.format(group=meta.get("group", ""), year=meta.get("year", "")),
     )
@@ -273,6 +334,8 @@ def index_page(plan: dict, meta: dict) -> str:
                     extra.append(f'<a href="{deck_chapter}/{deck_stem}.html">слайды</a>')
                 if (built / "board.png").exists():
                     extra.append(f'<a href="presentations/{lid}/board.png">доска</a>')
+                if (ROOT / "templates" / "slides" / f"{lid}.html").exists():
+                    extra.append(f'<a href="slides/{lid}.html">слайды</a>')
                 tail = f' · {" · ".join(extra)}' if extra else ""
                 item = (f'<li>{title} <span style="color:#64748b">— {lid}, '
                         f'{lesson.get("hours", "")} ч{tail}</span></li>')
@@ -485,9 +548,11 @@ def main() -> int:
         print("WARN: dist/umk/umk.md нет — страница УМК не собрана", file=sys.stderr)
 
     assets = copy_assets()
+    interactive = copy_interactive()
+    slides = copy_slides()
     decks = copy_built_presentations()
     print(f"Сайт: dist/site; страниц {pages + extra_pages + 1}, файлов вложений {assets}, "
-          f"презентаций {decks}")
+          f"презентаций {decks}, интерактив {interactive}, слайдов {slides}")
 
     if args.no_pdf:
         return 0

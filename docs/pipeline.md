@@ -3,6 +3,11 @@
 Этот файл — контракт: что делает каждый этап, что на входе и выходе, когда этап
 считается пройденным. Агенты и скиллы ссылаются на него, а не дублируют.
 
+![Семь этапов пайплайна и ворота каждого этапа](pipeline.svg)
+
+Схема показывает только основной маршрут. Провал ворот возвращает материал к
+самому раннему дефекту через `return_to`, а не «перепроверяет» следующий этап.
+
 ## Термины
 
 - **Занятие** — единица учебного времени (по умолчанию 2 ч), запись в `plan.yml`.
@@ -40,27 +45,29 @@ DOCX, PDF, PPTX, сайт и LMS JSON — производные артефак�
 
 ## Модели агентов
 
-Сейчас все агенты запускаются на одной бесплатной тестовой модели
-`opencode-go/deepseek-v4.1-flash`; модель явно записана в каждом
-`.opencode/agents/*.md`.
+Текущий профиль — **`frontier`**: сильные модели на производящих и проверяющих
+ролях, рабочая лошадка на механике. Профиль применяется командой
+`python3 scripts/set_agents_model.py --profile frontier --global`; откат —
+`--restore-baseline all-flash --global`.
 
 | Агент | Роль | Модель |
 |---|---|---|
-| `course-architect-agent` | репозиторий, РП, КТП | `opencode-go/deepseek-v4.1-flash` |
+| `course-architect-agent` | репозиторий, РП, КТП | `opencode-go/glm-5.4` |
 | `course-planner-agent` | `plan.yml`, README | `opencode-go/deepseek-v4.1-flash` |
-| `lecturer-agent` | лекции | `opencode-go/deepseek-v4.1-flash` |
-| `practitioner-agent` | практики и самостоятельные | `opencode-go/deepseek-v4.1-flash` |
-| `presenter-agent` | сценарий презентации | `opencode-go/deepseek-v4.1-flash` |
-| `presentation-html-agent` | HTML/PDF-колода | `opencode-go/deepseek-v4.1-flash` |
-| `presentation-board-agent` | доска Excalidraw | `opencode-go/deepseek-v4.1-flash` |
+| `lecturer-agent` | лекции | `opencode-go/gemini-4-argon` |
+| `practitioner-agent` | практики и самостоятельные | `opencode-go/qwen4-max` |
+| `presenter-agent` | сценарий презентации | `opencode-go/minimax-m4` |
+| `presentation-html-agent` | HTML-слайды и PDF | `opencode-go/minimax-m4` |
+| `presentation-board-agent` | доска Excalidraw | `opencode-go/glm-5.4` |
 | `student-agent` | слепой прогон практики | `opencode-go/deepseek-v4.1-flash` |
-| `methodist-agent` | независимая проверка | `opencode-go/deepseek-v4.1-flash` |
+| `methodist-agent` | независимая проверка | `opencode-go/kimi-k3.1-pro` |
 | `umk-agent` | сборка УМК | `opencode-go/deepseek-v4.1-flash` |
 
-Профили для будущего разделения лежат в `.agents/model-profiles.yml`; пока
-распределение не меняется. Проверка явных моделей —
-`python3 scripts/check_agents.py --expect opencode-go/deepseek-v4.1-flash`;
-она же запускается в CI.
+Профили лежат в `.agents/model-profiles.yml`; базовая сборка `all-flash` —
+в `.agents/model-baselines/`. Модель записана явно в каждом
+`.opencode/agents/*.md`, проверка — `python3 scripts/check_agents.py`.
+Смена модели — эксперимент, а не часть содержания: результат сравнивается по
+рубрике, воротам, времени и числу реворков (см. `docs/model-pilot.md`).
 
 ## Входной контроль перед этапом 1
 
