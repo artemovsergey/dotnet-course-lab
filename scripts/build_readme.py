@@ -81,6 +81,17 @@ def label_for(lesson: dict, counters: dict[str, int]) -> str:
 def readme_text(plan: dict, meta: dict) -> str:
     title = f"{meta.get('code', '')} {meta.get('title', '')}".strip()
     lines = [f"# {title}", ""]
+    pages = str(meta.get("pages_base") or "").rstrip("/")
+    if pages:
+        lines.extend([
+            "## Смотреть онлайн",
+            "",
+            f"- [Сайт курса]({pages}/)",
+            f"- [Лекции]({pages}/#lectures)",
+            f"- [Практики]({pages}/#practices)",
+            f"- [Инструменты, которыми сделан курс]({pages}/tools.html)",
+            "",
+        ])
     block = testing_block(meta)
     if block:
         lines.extend(block.splitlines())

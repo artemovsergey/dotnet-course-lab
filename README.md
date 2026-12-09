@@ -1,5 +1,12 @@
 # МДК 01.04 Проектный практикум: от консоли до клиентов
 
+## Смотреть онлайн
+
+- [Сайт курса](https://artemovsergey.github.io/dotnet-course-lab/)
+- [Лекции](https://artemovsergey.github.io/dotnet-course-lab/#lectures)
+- [Практики](https://artemovsergey.github.io/dotnet-course-lab/#practices)
+- [Инструменты, которыми сделан курс](https://artemovsergey.github.io/dotnet-course-lab/tools.html)
+
 ## Объём
 
 - 3 лекции

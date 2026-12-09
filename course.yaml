@@ -10,7 +10,7 @@ course:
   semester: 5
   teacher: "Артёмов Сергей Владимирович"
   repo_slug: "dotnet-course-lab"
-  pages_base: ""
+  pages_base: "https://artemovsergey.github.io/dotnet-course-lab"
   stack:
     - "C#"
     - ".NET 10"

@@ -67,13 +67,38 @@ figcaption, em.caption { color: var(--muted); font-size: .88rem; }
 .status.draft { background: #fdf2e3; color: #8a5a12; }
 footer.site { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
   color: var(--muted); font-size: .85rem; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.split > div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; }
+.split h2 { margin-top: 0; }
+@media (max-width: 720px) { .split { grid-template-columns: 1fr; } }
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1.25rem 0 2rem; }
+.tool-card { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 10px; padding: 1rem 1.1rem; }
+.tool-card h3 { margin: 0 0 .35rem; font-size: 1.02rem; }
+.tool-tag { display: inline-block; font: .72rem/1 "Inter", Arial, sans-serif; text-transform: uppercase; letter-spacing: .05em; color: #0f766e; background: #e8f7f4; border-radius: 999px; padding: .3rem .55rem; margin-bottom: .55rem; }
+.tool-card p { margin: .35rem 0 .75rem; font-size: .94rem; }
+.tool-links { display: flex; flex-wrap: wrap; gap: .4rem .8rem; font-size: .85rem; }
+.tool-links a { text-decoration: none; border-bottom: 1px dashed #0b6f8a; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 720px) { .table-wrap table { min-width: 620px; } }
 """
+
+FAVICON = """\
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="14" fill="#0f2740"/>
+<rect x="14" y="34" width="8" height="16" fill="#14b8a6"/>
+<rect x="28" y="24" width="8" height="26" fill="#14b8a6"/>
+<rect x="42" y="16" width="8" height="34" fill="#f59e0b"/>
+</svg>
+"""
+
 
 HEADER = """\
 <header class="site">
   <a class="brand" href="{root}index.html">{code} · {title}</a>
   <nav>
-    <a href="{root}index.html">План</a>
+    <a href="{root}index.html#lectures">Лекции</a>
+    <a href="{root}index.html#practices">Практики</a>
+    <a href="{root}tools.html">Инструменты</a>
     {umk_link}
   </nav>
 </header>
@@ -93,6 +118,7 @@ PAGE = """\
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
@@ -218,48 +244,51 @@ def lesson_state(lid: str, file: str, planned: bool) -> str:
 
 def index_page(plan: dict, meta: dict) -> str:
     rows = []
-    links = []
+    groups: dict[str, list[str]] = {"lecture": [], "practice": [], "other": []}
     for section in plan.get("sections") or []:
         for lesson in section.get("lessons") or []:
             lid = str(lesson.get("id", ""))
             file = str(lesson.get("file") or "")
+            kind = str(lesson.get("kind") or "other")
             state = lesson_state(lid, file, bool(lesson.get("planned", True)))
             label = {"lecture": "Лекция", "practice": "Практика", "selfstudy": "СР"}.get(
-                str(lesson.get("kind")), "Занятие")
+                kind, "Занятие")
             if state == "planned":
                 title = lessons_title(lesson)
+                href = ""
+                item = f'<li>{title} <span style="color:#64748b">— в подготовке</span></li>'
             else:
                 stem = Path(file).stem
                 chapter = Path(file).parent.name
                 href = f"{chapter}/{stem}.html"
                 title = f'<a href="{href}">{lessons_title(lesson)}</a>'
-                links.append((lid, href, lessons_title(lesson)))
+                extra = []
                 built = ROOT / "presentations" / "built" / lid
                 deck = str(lesson.get("presentation") or "")
                 if (built / "course.pdf").exists():
-                    links.append((lid, f"presentations/{lid}/course.pdf",
-                                  f"Презентация (PDF) к занятию {lid}"))
+                    extra.append(f'<a href="presentations/{lid}/course.pdf">PDF</a>')
                 elif deck and (ROOT / deck).exists():
                     deck_stem = Path(deck).stem
                     deck_chapter = Path(deck).parent.name
-                    links.append((lid, f"{deck_chapter}/{deck_stem}.html",
-                                  f"Презентация к занятию {lid}"))
+                    extra.append(f'<a href="{deck_chapter}/{deck_stem}.html">слайды</a>')
                 if (built / "board.png").exists():
-                    links.append((lid, f"presentations/{lid}/board.png",
-                                  f"Доска Excalidraw к занятию {lid}"))
-                if (built / "board.excalidraw").exists():
-                    links.append((lid, f"presentations/{lid}/board.excalidraw",
-                                  f"Исходник доски .excalidraw к занятию {lid}"))
+                    extra.append(f'<a href="presentations/{lid}/board.png">доска</a>')
+                tail = f' · {" · ".join(extra)}' if extra else ""
+                item = (f'<li>{title} <span style="color:#64748b">— {lid}, '
+                        f'{lesson.get("hours", "")} ч{tail}</span></li>')
+            groups[kind if kind in groups else "other"].append(item)
             rows.append(
                 f'<tr><td>{lid}</td><td>{label}</td><td>{title}</td>'
                 f'<td>{lesson.get("hours", "")}</td>'
                 f'<td><span class="status {state}">{state}</span></td></tr>'
             )
     plan_rows = "\n".join(rows)
-    nav = "\n".join(
-        f'<li><a href="{href}">{title}</a> <span style="color:#64748b">— {lid}</span></li>'
-        for lid, href, title in links
-    )
+    lectures = "\n".join(groups["lecture"]) or "<li>Лекций пока нет</li>"
+    practices = "\n".join(groups["practice"]) or "<li>Практик пока нет</li>"
+    other = groups["other"]
+    other_block = ""
+    if other:
+        other_block = "<h2>Другие занятия</h2><ul>\n" + "\n".join(other) + "\n</ul>"
     body = f"""\
 <h1>{meta.get('code', '')}. {meta.get('title', '')}</h1>
 <p>{meta.get('specialty', '')} · группа {meta.get('group', '')} · {meta.get('year', '')} учебный год ·
@@ -267,23 +296,79 @@ def index_page(plan: dict, meta: dict) -> str:
 <p>Часы: всего {plan.get('hours', {}).get('total', '')}, теория {plan.get('hours', {}).get('theory', '')},
 практика {plan.get('hours', {}).get('practice', '')},
 самостоятельная работа {plan.get('hours', {}).get('selfstudy', '')}.</p>
-<h2>Материалы</h2>
-<ul>
-{nav}
-</ul>
+
+<div class="split">
+  <div>
+    <h2 id="lectures">Лекции</h2>
+    <p style="color:#64748b;margin-top:0">Теория и разборы — открываются отдельными страницами.</p>
+    <ul>
+{lectures}
+    </ul>
+  </div>
+  <div>
+    <h2 id="practices">Практики</h2>
+    <p style="color:#64748b;margin-top:0">Пошаговые работы с командами, проверками и скриншотами.</p>
+    <ul>
+{practices}
+    </ul>
+  </div>
+</div>
+
+{other_block}
+
 <h2>План занятий</h2>
+<div class="table-wrap">
 <table>
 <thead><tr><th>ID</th><th>Вид</th><th>Тема</th><th>Часы</th><th>Статус</th></tr></thead>
 <tbody>
 {plan_rows}
 </tbody>
 </table>
+</div>
 <p>Статусы: <span class="status planned">planned</span> — материала нет,
 <span class="status draft">draft</span> — написан, не проверен,
 <span class="status reviewed">reviewed</span> — проверен методистом,
 <span class="status ready">ready</span> — вошёл в собранный УМК.</p>
+<p><a href="tools.html">Какими инструментами сделаны схемы и скриншоты →</a></p>
 """
     return body
+
+
+def tools_page() -> str:
+    data = load("docs/tools-used.yml")
+    tools = data.get("tools") or []
+    if not tools:
+        return ""
+    cards = []
+    for tool in tools:
+        links = "\n".join(
+            f'<a href="{link.get("href", "")}">{link.get("label", "открыть")}</a>'
+            for link in tool.get("links") or []
+        )
+        cards.append(
+            f'<article class="tool-card">'
+            f'<span class="tool-tag">{tool.get("tag", "инструмент")}</span>'
+            f'<h3>{tool.get("name", "")}</h3>'
+            f'<p>{tool.get("what", "")}</p>'
+            f'<div class="tool-links">{links}</div>'
+            f'</article>'
+        )
+    body = f"""\
+<h1>Инструменты, которыми сделан курс</h1>
+<p>Каждый визуал и скриншот — не «нарисованная картинка», а результат работы
+конкретного инструмента. Ниже — что применялось, что именно оно сделало и где
+посмотреть результат.</p>
+<div class="tools-grid">
+{chr(10).join(cards)}
+</div>
+<h2>Принцип</h2>
+<p>Исходник (Markdown, Mermaid, D2, Vega-Lite, код) лежит в Git. Отдельный
+детерминированный шаг собирает PNG, SVG, PDF или скриншот. Поэтому материал
+можно пересобрать после правки, а не перерисовывать вручную.</p>
+<p><a href="index.html">← Вернуться к плану курса</a></p>
+"""
+    return body
+
 
 
 def lessons_title(lesson: dict) -> str:
@@ -361,8 +446,15 @@ def main() -> int:
         shutil.rmtree(SITE)
     SITE.mkdir(parents=True)
     (SITE / "style.css").write_text(CSS, encoding="utf-8")
+    (SITE / "favicon.svg").write_text(FAVICON, encoding="utf-8")
 
     write_page("index.html", f"{meta.get('code', '')} — план курса", index_page(plan, meta), meta, "")
+
+    extra_pages = 0
+    tools_body = tools_page()
+    if tools_body:
+        write_page("tools.html", "Инструменты курса", tools_body, meta, "")
+        extra_pages += 1
 
     pages = 0
     for section in plan.get("sections") or []:
@@ -394,7 +486,7 @@ def main() -> int:
 
     assets = copy_assets()
     decks = copy_built_presentations()
-    print(f"Сайт: dist/site; страниц {pages + 1}, файлов вложений {assets}, "
+    print(f"Сайт: dist/site; страниц {pages + extra_pages + 1}, файлов вложений {assets}, "
           f"презентаций {decks}")
 
     if args.no_pdf:

@@ -1,0 +1,156 @@
+# Инструменты, использованные в тестовом курсе.
+# Страница tools.html собирается из этого файла скриптом build_site.py.
+
+tools:
+  - name: Markdown + YAML frontmatter
+    tag: источник
+    what: >-
+      Лекции и практики — обычные Markdown-файлы с frontmatter. Из них
+      собираются страницы сайта, README и структура курса.
+    links:
+      - label: Лекция 1
+        href: chapter-01/lecture-01.html
+      - label: Практика 1
+        href: chapter-01/practice-01.html
+      - label: Практика 3
+        href: chapter-03/practice-03.html
+
+  - name: Mermaid
+    tag: схемы
+    what: >-
+      Sequence-диаграмма HTTP-запроса и ER-диаграмма таблицы EXPENSES.
+      Исходники .mmd лежат рядом с PNG.
+    links:
+      - label: HTTP-запрос (PNG)
+        href: chapter-01/assets/visuals/ch01-request.png
+      - label: ER-диаграмма (PNG)
+        href: chapter-02/assets/visuals/ch02-erd.png
+      - label: Исходник .mmd
+        href: chapter-01/assets/visuals/src/ch01-request.mmd
+
+  - name: D2
+    tag: архитектура
+    what: >-
+      Архитектура приложения, конвейер EF Core и схема «три клиента → API →
+      SQLite». D2 даёт чистый инженерный layout без ручной расстановки блоков.
+    links:
+      - label: Архитектура
+        href: chapter-01/assets/visuals/ch01-architecture.png
+      - label: EF Core pipeline
+        href: chapter-02/assets/visuals/ch02-ef-pipeline.png
+      - label: Три клиента
+        href: chapter-03/assets/visuals/ch03-clients.png
+
+  - name: Vega-Lite
+    tag: графики
+    what: >-
+      Реальные данные: медиана и p95 latency API по 40 замерам, суммы расходов
+      по категориям. Спецификация — JSON, рендер — SVG/PNG.
+    links:
+      - label: Latency API
+        href: chapter-01/assets/visuals/api-latency.png
+      - label: Суммы по категориям
+        href: chapter-02/assets/visuals/category-totals.png
+      - label: Спецификация
+        href: chapter-01/assets/visuals/src/api-latency.vl.json
+
+  - name: SVG + ffmpeg
+    tag: анимация
+    what: >-
+      GIF из шести кадров: подсветка шагов HTTP-запроса. Кадры — SVG,
+      сборка — ffmpeg; исходники и команда лежат в репозитории.
+    links:
+      - label: Анимация запроса (GIF)
+        href: chapter-01/assets/visuals/ch01-request.gif
+      - label: Лекция с анимацией
+        href: chapter-01/lecture-01.html
+
+  - name: Playwright + Chrome
+    tag: скриншоты web
+    what: >-
+      Скриншоты Swagger UI, React-клиента и Expo Web с фиксированным viewport.
+      Снимается реальный интерфейс, а не макет.
+    links:
+      - label: Swagger
+        href: chapter-01/assets/screenshots/swagger-response.png
+      - label: React
+        href: chapter-03/assets/screenshots/react.png
+      - label: Expo Web
+        href: chapter-03/assets/screenshots/expo-web.png
+
+  - name: xterm + ffmpeg
+    tag: скриншоты терминала
+    what: >-
+      Консольный отчёт с реальным выводом dotnet run: таблица расходов и итог
+      3 204,00 ₽. Снимок сделан с настоящего терминала.
+    links:
+      - label: Отчёт в консоли
+        href: chapter-01/assets/screenshots/console-report.png
+
+  - name: Xvfb + ffmpeg
+    tag: скриншоты desktop
+    what: >-
+      Avalonia-клиент запущен в виртуальном дисплее, снимок окна сделан без
+      физического монитора. На скриншоте — живые данные из API.
+    links:
+      - label: Avalonia
+        href: chapter-03/assets/screenshots/avalonia.png
+      - label: Лекция о клиентах
+        href: chapter-03/lecture-03.html
+
+  - name: DBeaver CE + JRE 21
+    tag: база данных
+    what: >-
+      Подключение к SQLite и просмотр таблицы EXPENSES: поля, типы, строки.
+      DBeaver запущен под Xvfb, снимок — реальное окно приложения.
+    links:
+      - label: DBeaver
+        href: chapter-02/assets/screenshots/dbeaver.png
+      - label: Практика 2
+        href: chapter-02/practice-02.html
+
+  - name: .NET 10 + ASP.NET Core + EF Core
+    tag: приложение
+    what: >-
+      Сквозной пример: консольный отчёт, Minimal API со Swagger, EF Core и
+      SQLite. 13 тестов проверяют store, отчёт и endpoints.
+    links:
+      - label: Прохождение тестов
+        href: chapter-01/assets/screenshots/tests-passed.png
+      - label: Практика 2
+        href: chapter-02/practice-02.html
+
+  - name: Avalonia, React/Vite, Expo
+    tag: клиенты
+    what: >-
+      Три клиента на одном API: десктоп Avalonia, веб React и мобильный
+      React Native/Expo. Один контракт, разные платформы.
+    links:
+      - label: Avalonia
+        href: chapter-03/assets/screenshots/avalonia.png
+      - label: React
+        href: chapter-03/assets/screenshots/react.png
+      - label: Expo Web
+        href: chapter-03/assets/screenshots/expo-web.png
+
+  - name: Pandoc + Python
+    tag: сборка сайта
+    what: >-
+      Pandoc превращает Markdown в HTML, Python собирает страницы, копирует
+      вложения и проверяет локальные ссылки. Один исходник — сайт и README.
+    links:
+      - label: План курса
+        href: index.html
+      - label: Проверка ссылок
+        href: index.html#practices
+
+  - name: GitHub Actions + Pages
+    tag: публикация
+    what: >-
+      При каждом push собирается сайт, проверяются ссылки и материалы, затем
+      dist/site публикуется на GitHub Pages.
+    links:
+      - label: Главная страница
+        href: index.html
+      - label: Все инструменты
+        href: tools.html
